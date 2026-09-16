@@ -190,6 +190,46 @@ numpy
 groq
 python-dotenv
 ```
+  ## 🏗️ RAG Architecture
+
+```mermaid
+flowchart TD
+    User([👤 User])
+
+    User --> PDF[📄 PDF Upload]
+    User --> Query[💬 User Question]
+
+    subgraph INGESTION["📄 Document Processing"]
+        PDF --> Extract[PyPDF<br/>Text Extraction]
+        Extract --> Chunk[LangChain<br/>Text Chunking]
+        Chunk --> Embed[SentenceTransformers<br/>all-MiniLM-L6-v2]
+        Embed --> FAISS[FAISS<br/>Vector Store]
+    end
+
+    subgraph RETRIEVAL["🔎 Retrieval"]
+        Query --> QEmbed[SentenceTransformers<br/>Query Embedding]
+        QEmbed --> Search[Similarity Search]
+        FAISS --> Search
+        Search --> Context[Top 6 Relevant Chunks<br/>Retrieved Context]
+    end
+
+    subgraph GENERATION["🤖 Generation"]
+        Context --> LLM[Groq<br/>GPT-OSS-20B]
+        Query --> LLM
+        LLM --> Response[💡 AI Response]
+    end
+
+    Response --> User
+
+    style LLM fill:#4A90D9,color:#fff
+    style FAISS fill:#50B47A,color:#fff
+    style Search fill:#E27D60,color:#fff
+    style Response fill:#50B47A,color:#fff
+```
+
+## 📂 Project Structure
+
+Your project structure goes here...
 ## 📂 Project Structure
 
 ```text
